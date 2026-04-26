@@ -1,0 +1,233 @@
+const path = require('path');
+
+require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+
+const aspectRatioPresets = [
+  {
+    id: '9:16',
+    label: 'Vertical 9:16',
+    width: 480,
+    height: 864,
+    thumbnailWidth: 1080,
+    thumbnailHeight: 1920,
+    bananaAspectRatio: '9:16',
+  },
+  {
+    id: '1:1',
+    label: 'Square 1:1',
+    width: 640,
+    height: 640,
+    thumbnailWidth: 1080,
+    thumbnailHeight: 1080,
+    bananaAspectRatio: '1:1',
+  },
+  {
+    id: '16:9',
+    label: 'Landscape 16:9',
+    width: 864,
+    height: 480,
+    thumbnailWidth: 1280,
+    thumbnailHeight: 720,
+    bananaAspectRatio: '16:9',
+  },
+  {
+    id: '4:5',
+    label: 'Portrait 4:5',
+    width: 544,
+    height: 736,
+    thumbnailWidth: 1080,
+    thumbnailHeight: 1350,
+    bananaAspectRatio: '4:5',
+  },
+];
+
+const thumbnailFontSuggestions = [
+  'Arial',
+  'Verdana',
+  'Trebuchet MS',
+  'Georgia',
+  'Times New Roman',
+  'Courier New',
+];
+
+const thumbnailStylePresets = [
+  {
+    id: 'clean_bold',
+    label: 'Clean Bold',
+    hookFontFamily: 'Arial',
+    hookFontSize: 96,
+    hookFillColor: '#FFFFFF',
+    hookStrokeColor: '#111111',
+    hookStrokeWidth: 8,
+    subtitleFontFamily: 'Trebuchet MS',
+    subtitleFontSize: 54,
+    subtitleFillColor: '#FFE66D',
+    subtitleStrokeColor: '#111111',
+    subtitleStrokeWidth: 6,
+  },
+  {
+    id: 'urgent_pop',
+    label: 'Urgent Pop',
+    hookFontFamily: 'Verdana',
+    hookFontSize: 102,
+    hookFillColor: '#FFF4F0',
+    hookStrokeColor: '#B42318',
+    hookStrokeWidth: 9,
+    subtitleFontFamily: 'Arial',
+    subtitleFontSize: 52,
+    subtitleFillColor: '#FFFFFF',
+    subtitleStrokeColor: '#1D2939',
+    subtitleStrokeWidth: 5,
+  },
+  {
+    id: 'tabloid_gold',
+    label: 'Tabloid Gold',
+    hookFontFamily: 'Trebuchet MS',
+    hookFontSize: 94,
+    hookFillColor: '#FFD166',
+    hookStrokeColor: '#111111',
+    hookStrokeWidth: 8,
+    subtitleFontFamily: 'Georgia',
+    subtitleFontSize: 50,
+    subtitleFillColor: '#FFFFFF',
+    subtitleStrokeColor: '#111111',
+    subtitleStrokeWidth: 5,
+  },
+  {
+    id: 'editorial_serif',
+    label: 'Editorial Serif',
+    hookFontFamily: 'Georgia',
+    hookFontSize: 92,
+    hookFillColor: '#FFFFFF',
+    hookStrokeColor: '#2B1B17',
+    hookStrokeWidth: 7,
+    subtitleFontFamily: 'Times New Roman',
+    subtitleFontSize: 48,
+    subtitleFillColor: '#F2EDE4',
+    subtitleStrokeColor: '#2B1B17',
+    subtitleStrokeWidth: 4,
+  },
+];
+
+const voiceSuggestions = ['leo', 'una', 'rex', 'ara'];
+
+const speechEmotionSuggestions = [
+  '',
+  'happy',
+  'sad',
+  'angry',
+  'fearful',
+  'disgusted',
+  'surprised',
+  'calm',
+  'fluent',
+  'whisper',
+];
+
+const plannerModelSuggestions = [
+  'gemini-2.5-flash',
+  'gemini-2.5-pro-preview',
+  'gemini-3-pro-preview',
+  'gemini-3-flash-preview',
+  'gemini-3.1-pro-preview',
+];
+
+function defaultWorkflowSettings() {
+  return {
+    autonomyMode: 'can_ask_questions',
+    plannerModel: process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash',
+    previewImageModel: process.env.BANANA_MODEL || 'gemini-2.5-flash-image',
+    audioModel: process.env.RUNWARE_AUDIO_MODEL || 'xai:tts@0',
+    soundModel: process.env.RUNWARE_SOUND_MODEL || 'mirelo:1@1',
+    videoModel: process.env.RUNWARE_VIDEO_MODEL || 'bytedance:2@2',
+    language: 'en',
+    languageLabel: 'English',
+    voice: process.env.RUNWARE_AUDIO_VOICE || 'leo',
+    languageBoost: 'en',
+    speechSpeed: 1.2,
+    speechVolume: 1,
+    backgroundSoundVolume: 0.25,
+    speechPitch: 0,
+    speechEmotion: '',
+    turbo: true,
+    audioBitrate: 128,
+    audioSampleRate: 24000,
+    audioChannels: 2,
+    fps: 24,
+    outputQuality: 85,
+    cameraFixed: false,
+    aspectRatio: '9:16',
+    width: 480,
+    height: 864,
+    sceneSecondsMin: 2,
+    sceneSecondsMax: 4,
+    plannerTemperature: 0.1,
+    strictUserPrompt: true,
+    scriptStyle: '',
+    plannerSystemPrompt: '',
+    plannerPromptAddon: '',
+    previewStylePrompt: '',
+    previewNegativePrompt: '',
+    animationDetailsPrompt: '',
+    videoPromptPrefix: '',
+    videoPromptSuffix: '',
+    projectNotes: '',
+  };
+}
+
+function publicConfig() {
+  return {
+    defaults: defaultWorkflowSettings(),
+    autonomyModes: [
+      { id: 'can_ask_questions', label: 'Can ask questions' },
+      { id: 'act_without_questions', label: 'Act without questions' },
+    ],
+    aspectRatios: aspectRatioPresets,
+    languages: [
+      { code: 'en', label: 'English' },
+      { code: 'ru', label: 'Russian' },
+      { code: 'vi', label: 'Vietnamese' },
+      { code: 'es', label: 'Spanish' },
+      { code: 'fr', label: 'French' },
+      { code: 'de', label: 'German' },
+      { code: 'pt', label: 'Portuguese' },
+      { code: 'it', label: 'Italian' },
+      { code: 'ja', label: 'Japanese' },
+      { code: 'ko', label: 'Korean' },
+      { code: 'zh', label: 'Chinese' },
+    ],
+    voiceSuggestions,
+    speechEmotionSuggestions,
+    plannerModelSuggestions,
+    soundModelSuggestions: [process.env.RUNWARE_SOUND_MODEL || 'mirelo:1@1'],
+    videoModelSuggestions: ['bytedance:2@2'],
+    imageModelSuggestions: [
+      process.env.BANANA_MODEL || 'gemini-2.5-flash-image',
+      process.env.BANANA_PRO_MODEL || 'gemini-3-pro-image-preview',
+    ],
+    thumbnailFontSuggestions,
+    thumbnailStylePresets,
+  };
+}
+
+module.exports = {
+  ROOT_DIR: path.join(__dirname, '..'),
+  BUILD_DIR: path.join(__dirname, '..', 'build', 'web'),
+  STORAGE_DIR: path.join(__dirname, '..', 'storage'),
+  DB_PATH: path.join(__dirname, '..', 'video_maker.db'),
+  PORT: Number(process.env.PORT || process.env.VIDEO_MAKER_PORT || 3013),
+  HOST: process.env.HOST || process.env.VIDEO_MAKER_HOST || '0.0.0.0',
+  GEMINI_API_KEY: String(process.env.GEMINI_API_KEY || '').trim(),
+  GEMINI_FLASH_TEXT_MODEL: String(
+    process.env.GEMINI_FLASH_TEXT_MODEL || 'gemini-3-flash-preview',
+  ).trim(),
+  RUNWARE_API_KEY: String(process.env.RUNWARE_API_KEY || '').trim(),
+  RUNWARE_API_BASE: String(process.env.RUNWARE_API_BASE || 'https://api.runware.ai/v1').trim(),
+  aspectRatioPresets,
+  defaultWorkflowSettings,
+  publicConfig,
+  thumbnailFontSuggestions,
+  thumbnailStylePresets,
+  voiceSuggestions,
+  speechEmotionSuggestions,
+};

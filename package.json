@@ -1,0 +1,17 @@
+{
+  "name": "video-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Semi-manual AI video generator backend and launcher.",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "server": "node server.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2"
+  }
+}
